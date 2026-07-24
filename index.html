@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alexander's Kitchen — Brochure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#0D1A07',
+                        cream: '#F5EFD6',
+                        green: '#5A9C2E',
+                        gold: '#C9A84C',
+                        footergreen: '#060E03',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { -webkit-font-smoothing: antialiased; }
+
+        /* ambient glows */
+        .hero-glow { background: radial-gradient(ellipse, rgba(90,156,46,0.14) 0%, transparent 65%); }
+        .stage-fade-top { background: linear-gradient(to bottom, #0D1A07, transparent); }
+        .stage-fade-bot { background: linear-gradient(to top, #0D1A07, transparent); }
+        .stage-glow-lomi { background: radial-gradient(ellipse, rgba(180,120,40,0.18) 0%, transparent 70%); }
+        .stage-glow-tea { background: radial-gradient(ellipse, rgba(220,180,40,0.12) 0%, transparent 70%); }
+        .stage-divider { background: linear-gradient(to bottom, transparent, rgba(90,156,46,0.28), transparent); }
+        .sdiv-line::before, .sdiv-line::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(90,156,46,0.32), transparent);
+        }
+        .promise-bg { background: radial-gradient(ellipse at 50% 0%, rgba(32,55,14,0.55) 0%, rgba(6,14,3,0.98) 70%); }
+        .img-lomi, .img-tea { filter: drop-shadow(0 12px 28px rgba(0,0,0,0.3)); }
+        .plabel .pname { text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+        .plabel .psub { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+
+        /* fine paper grain — gives the flat green fields tactility */
+        .grain { position: relative; }
+        .grain::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* gentle hero float — the dishes breathe rather than sit static */
+        @media (prefers-reduced-motion: no-preference) {
+            .float-lomi { animation: float-a 7s ease-in-out infinite; }
+            .float-tea { animation: float-b 6s ease-in-out infinite; animation-delay: .4s; }
+        }
+        
+        @keyframes float-a { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-7px); } }
+        @keyframes float-b { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); } }
+
+        /* scroll reveal */
+        .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .float-lomi, .float-tea { animation: none; }
+        }
+
+        /* oversized editorial quote mark */
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            top: -30px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 90px;
+            color: rgba(90,156,46,0.16);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* seal */
+        .seal-ring { animation: spin 26s linear infinite; transform-origin: 50% 50%; }
+        @media (prefers-reduced-motion: reduce) { .seal-ring { animation: none; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .stamp { transition: transform .25s ease; }
+        .stamp:hover { transform: rotate(0deg) scale(1.04); }
+    </style>
+</head>
+
+<body class="bg-bg font-sans text-cream">
+    <div class="max-w-[680px] mx-auto bg-bg overflow-hidden">
+
+    <!-- HERO TEXT ONLY — no brand tag here -->
+    <div class="pt-9 px-8 text-center relative">
+        <div class="hero-glow absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[280px] pointer-events-none"></div>
+        <h1 class="font-serif text-[clamp(28px,5.8vw,44px)] font-black text-cream leading-[1.08] mb-2.5 relative">Food That <em class="text-green not-italic">Heals.</em><br>Every Single Day.</h1>
+        <div class="font-serif italic text-[14.5px] text-gold leading-[1.55] max-w-[360px] mx-auto">"When you're too busy to slow down, we make sure what you eat still takes care of you."</div>
+    </div>
+
+    <!-- PRODUCT STAGE -->
+    <div class="relative 2xl:h-[370px] xl:h-[300px] lg:h-[270px] sm:h-[250px] xs:h-[200px] h-[150px] overflow-hidden flex items-center justify-center">
+        <div class="w-full flex justify-between items-center">
+            <div class="w-full flex items-center justify-center">
+                <img class="img-lomi absolute bottom-0 2xl:w-[57%] xl:w-[45%] w-[40%] z-30" src="/Lomi_Front_View_v2.png" alt="Signature Lomi Bowl">
+            </div>
+            <div class="w-full flex items-center justify-center">
+                <img class="img-tea absolute bottom-0 2xl:w-[50%] xl:w-[45%] w-[37%] z-30" src="/Lemon_Tea.png" alt="Lemon Tea 250ml">
+            </div>
+        </div>
+    </div>
+
+    <!-- LOMI SECTION -->
+    <div class="sdiv-line flex items-center gap-2.5 px-[22px] 2xl:mt-6 mt-0">
+        <span class="text-[9px] font-semibold tracking-[.2em] uppercase text-green whitespace-nowrap">Signature Lomi Bowl</span>
+    </div>
+    <div class="md:pt-6 pt-4 px-[22px] pb-0">
+        <div class="flex items-start gap-[13px] mb-[11px]">
+            <div class="w-[50px] h-[50px] rounded-[11px] border border-green/20 bg-[rgba(20,40,10,0.7)] overflow-hidden flex-shrink-0 flex items-center justify-center">
+                <img class="w-full h-full object-cover" src="/Lomi_Top_View.png" alt="Lomi">
+            </div>
+            <div>
+                <div class="font-serif text-[18.5px] font-bold text-cream leading-tight">The Lomi That Loves You Back</div>
+                <div class="text-[10.5px] text-gold italic mt-0.5 leading-[1.4]">Slow-cooked collagen broth · Moringa-golden squash noodles · Pure protein</div>
+            </div>
+        </div>
+
+        <p class="text-xs text-cream/60 leading-[1.68] mb-3"> One bowl. A complete meal. Built for the Filipino who needs to keep going — the parent rushing between school pick-ups, the professional who skips lunch, the child who needs more than to grow strong. <strong class="text-[#D4E8BE] font-medium">Every ingredient earns its place.</strong> Nothing is filler. Everything feeds. </p>
+        <div class="grid grid-cols-2 gap-[7px] mb-[11px]">
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                    <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Stronger joints &amp; gut</strong>
+                    Slow-cooked collagen amino acids seal your gut lining and cushion your joints as you age.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Sharp eyes, strong immunity</strong>
+                Squash noodles' beta-carotene converts to Vitamin A — essential for children's vision and immune defense.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Iron &amp; 46 antioxidants</strong>
+                Malunggay enriches every noodle strand with iron, calcium, and antioxidants backed by DOST-FNRI research.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Real protein, hidden veggies</strong>
+                Chicken meatballs and shanghai pack lean protein with moringa, carrots, and squash — picky eaters won't notice.
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-[5px] pb-1">
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Collagen broth</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Squash noodles</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Moringa</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Chicken meatballs</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Lumpia shanghai</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Kikiam</span>
+            <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Kalamansi</span>
+        </div>
+    </div>
+
+    <!-- LEMON TEA SECTION -->
+    <div class="sdiv-line flex items-center gap-2.5 px-[22px] md:mt-6 mt-4" >
+        <span class="text-[9px] font-semibold tracking-[.2em] uppercase text-green whitespace-nowrap">Lemon Tea</span>
+    </div>
+    <div class="md:pt-6 pt-4 px-[22px] pb-0">
+        <div class="flex items-start gap-[13px] mb-[11px]">
+            <div class="w-[50px] h-[50px] rounded-[11px] border border-green/20 bg-[rgba(20,40,10,0.7)] overflow-hidden flex-shrink-0 flex items-center justify-center">
+                <img class="w-full h-full object-cover" src="/Lemon_Tea_Angled.png" alt="Lemon Tea">
+            </div>
+            <div>
+                <div class="font-serif text-[18.5px] font-bold text-cream leading-tight">Refresh. Without the Damage.</div>
+                <div class="text-[10.5px] text-gold italic mt-0.5 leading-[1.4]">Half the sugar of commercial iced tea · Real citrus · Tea polyphenols</div>
+            </div>
+        </div>
+
+        <p class="text-xs text-cream/60 leading-[1.68] mb-3">Most drinks sold as "refreshing" are quietly working against you — sugar that spikes your blood glucose and crashes your energy within the hour. Ours is different. <strong class="text-[#D4E8BE] font-medium">Brewed with real tea leaves, fresh lemon, and kalamansi</strong>, touched with just enough brown sugar to lift the citrus. Half the sugar. All the refresh. Nothing wasted.</p>
+
+        <div class="grid grid-cols-2 gap-[7px] mb-[11px]">
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                    <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Immune defense daily</strong>
+                    Kalamansi Vitamin C — the nutrient your body can't store — for immunity and skin repair every sip.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                    <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Antioxidants, no sugar rush</strong>
+                    Tea catechins reduce oxidative stress and keep cells young without spiking blood glucose.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                <div class="text-[11px] text-cream/70 leading-[1.5]">
+                    <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Safe for children</strong>
+                    Well within WHO's 25g daily sugar limit for kids — a guilt-free drink the whole family enjoys.
+                </div>
+            </div>
+            <div class="bg-[rgba(16,30,8,0.75)] border border-green/[0.16] rounded-[10px] p-[11px] flex gap-[7px] items-start">
+                <div class="w-[5px] h-[5px] rounded-full bg-green flex-shrink-0 mt-[5px]"></div>
+                    <div class="text-[11px] text-cream/70 leading-[1.5]">
+                        <strong class="text-[#C8E0A8] block font-medium mb-px text-[11px]">Steady energy, no crash</strong>
+                        Low sugar means no insulin spike — focus stays sharp through a long afternoon.
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-[5px] pb-1">
+                <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Brewed tea</span>
+                <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Fresh lemon</span>
+                <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Kalamansi</span>
+                <span class="bg-green/[0.08] border border-green/20 rounded-full px-[9px] py-[3px] text-[10px] text-[#B8A860] font-medium">Brown sugar (½ portion)</span>
+            </div>
+        </div>
+
+        <!-- PROMISE — presented as an earned seal, not another row of tags -->
+        <div class="promise-bg reveal border-t border-green/20 px-[22px] pt-8 pb-6 text-center mt-6">
+            <div class="relative w-[104px] h-[104px] mx-auto mb-4">
+                <svg class="seal-ring absolute inset-0 w-full h-full text-green/40" viewBox="0 0 104 104" fill="none">
+                    <circle cx="52" cy="52" r="49" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/>
+                </svg>
+                <svg viewBox="0 0 104 104" class="absolute inset-0 w-full h-full">
+                    <defs><path id="sealPath" d="M 52,52 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+                    <text font-family="Inter, sans-serif" font-size="7.2" letter-spacing="2.5" fill="#C9A84C" font-weight="600">
+                        <textPath href="#sealPath" startOffset="0%">OUR PROMISE • OUR PROMISE • </textPath>
+                    </text>
+                </svg>
+                <div class="h-full flex flex-col items-center justify-center text-center">
+                    <!-- <svg class="w-6 h-6 fill-current text-green"><use href="#leaf-icon"/></svg> -->
+                    <div class="w-full font-serif text-[10px] text-cream font-bold leading-tight">Est.<br>Whole Food</div>
+                </div>
+            </div>
+
+            <h3 class="font-serif text-[15px] font-bold text-gold mb-1.5">To Every Family We Feed</h3>
+            <p class="text-[11.5px] text-cream/45 leading-[1.65] max-w-[440px] mx-auto mb-4"> No artificial additives. No preservatives. No marketing hype. Every claim on our label is grounded in published science and honest cooking — because what goes into growing bodies always be true.</p>
+            <div class="flex flex-wrap gap-2 justify-center">
+                <div class="stamp bg-green/[0.07] border border-green/[0.2] rounded-[6px] px-[10px] py-[4px] text-[10px] font-medium text-[#C8E0A8]" style="transform:rotate(-2deg)">No artificial color</div>
+                <div class="stamp bg-green/[0.07] border border-green/[0.2] rounded-[6px] px-[10px] py-[4px] text-[10px] font-medium text-[#C8E0A8]" style="transform:rotate(1.5deg)">No MSG</div>
+                <div class="stamp bg-green/[0.07] border border-green/[0.2] rounded-[6px] px-[10px] py-[4px] text-[10px] font-medium text-[#C8E0A8]" style="transform:rotate(-1deg)">No preservatives</div>
+                <div class="stamp bg-green/[0.07] border border-green/[0.2] rounded-[6px] px-[10px] py-[4px] text-[10px] font-medium text-[#C8E0A8]" style="transform:rotate(2deg)">Science-backed</div>
+                <div class="stamp bg-green/[0.07] border border-green/[0.2] rounded-[6px] px-[10px] py-[4px] text-[10px] font-medium text-[#C8E0A8]" style="transform:rotate(-1.5deg)">Whole ingredients only</div>
+            </div>
+        </div>
+
+        <!-- FOOTER — brand name lives here only -->
+        <div class="bg-footergreen px-[22px] py-3 text-center border-t border-green/10">
+            <p class="text-[10px] text-cream/[0.22] tracking-[.07em]">
+                <span class="text-green">Alexander's Kitchen</span> · by Avasia Agritech Development Center, Inc. · Cloud Kitchen &amp; Frozen Foods
+            </p>
+        </div>
+    </div>
+
+    <script>
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+                }
+            });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+        } else {
+            document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>
